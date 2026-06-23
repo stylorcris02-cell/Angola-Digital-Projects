@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Music Journal</title>
+    <link rel="stylesheet" href="mood-music-journal/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <div id="authContainer" class="auth-container">
+            <div id="loginPage" class="auth-page">
+                <div class="auth-card">
+                    <h1>🎵 Mood Music Journal</h1>
+                    <p class="auth-subtitle">Partilha os teus sentimentos através da música</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Palavra-passe</label>
+                            <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                    </form>
+                    <div class="auth-divider">OU</div>
+                    <button type="button" id="googleLoginBtn" class="btn btn-google">
+                        <i class="fab fa-google"></i> Entrar com Google
+                    </button>
+                    <p class="auth-footer">
+                        Não tem conta? <a href="#" onclick="switchToRegister(event)">Registar-se</a>
+                    </p>
+                </div>
+            </div>
+            <div id="registerPage" class="auth-page hidden">
+                <div class="auth-card">
+                    <h1>Criar Conta</h1>
+                    <p class="auth-subtitle">Junte-se à comunidade Mood Music</p>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Nome Completo</label>
+                            <input type="text" id="registerName" placeholder="João Silva" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Palavra-passe</label>
+                            <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirmar Palavra-passe</label>
+                            <input type="password" id="registerConfirmPassword" placeholder="Confirme a palavra-passe" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registar</button>
+                    </form>
+                    <p class="auth-footer">
+                        Já tem conta? <a href="#" onclick="switchToLogin(event)">Entrar</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div id="mainApp" class="main-app hidden">
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="logo"><i class="fas fa-music"></i> Mood Music</h1>
+                    <button id="logoutBtn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </header>
+            <main class="main-content">
+                <div id="journalPage" class="page">
+                    <div class="page-header">
+                        <h2>Meu Diário</h2>
+                        <p>Partilhe como se sente hoje</p>
+                    </div>
+                    <div class="card entry-form">
+                        <h3>Nova Entrada</h3>
+                        <form id="entryForm">
+                            <div class="form-group">
+                                <label for="entryText">O que está a sentir?</label>
+                                <textarea id="entryText" placeholder="Descreva seu estado emocional (máx 280 caracteres)" maxlength="280"></textarea>
+                                <small><span id="charCount">0</span>/280</small>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="moodSelect">Estado de Humor</label>
+                                    <select id="moodSelect">
+                                        <option value="">Selecionar humor</option>
+                                        <option value="happy">😊 Feliz</option>
+                                        <option value="sad">😢 Triste</option>
+                                        <option value="angry">😠 Irritado</option>
+                                        <option value="calm">😌 Calmo</option>
+                                        <option value="excited">🤩 Entusiasmado</option>
+                                        <option value="anxious">😰 Ansioso</option>
+                                        <option value="romantic">😍 Romântico</option>
+                                        <option value="motivated">💪 Motivado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="musicLink">Link Spotify/YouTube (opcional)</label>
+                                    <input type="url" id="musicLink" placeholder="https://open.spotify.com/track/...">
+                                </div>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="isPublic">
+                                <label for="isPublic">Partilhar publicamente</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Publicar Entrada
+                            </button>
+                        </form>
+                    </div>
+                    <div class="card filter-section">
+                        <h3>Filtrar Entradas</h3>
+                        <div class="filter-row">
+                            <select id="filterMood" class="filter-select">
+                                <option value="">Todos os Humores</option>
+                                <option value="happy">😊 Feliz</option>
+                                <option value="sad">😢 Triste</option>
+                                <option value="angry">😠 Irritado</option>
+                                <option value="calm">😌 Calmo</option>
+                                <option value="excited">🤩 Entusiasmado</option>
+                                <option value="anxious">😰 Ansioso</option>
+                                <option value="romantic">😍 Romântico</option>
+                                <option value="motivated">💪 Motivado</option>
+                            </select>
+                            <input type="date" id="filterDate" class="filter-select">
+                        </div>
+                    </div>
+                    <div id="journalFeed" class="feed"></div>
+                </div>
+                <div id="explorePage" class="page hidden">
+                    <div class="page-header">
+                        <h2>Explorar</h2>
+                        <p>Descubra entradas públicas da comunidade</p>
+                    </div>
+                    <div class="card filter-section">
+                        <div class="filter-row">
+                            <select id="exploreFilterMood" class="filter-select">
+                                <option value="">Todos os Humores</option>
+                                <option value="happy">😊 Feliz</option>
+                                <option value="sad">😢 Triste</option>
+                                <option value="angry">😠 Irritado</option>
+                                <option value="calm">😌 Calmo</option>
+                                <option value="excited">🤩 Entusiasmado</option>
+                                <option value="anxious">😰 Ansioso</option>
+                                <option value="romantic">😍 Romântico</option>
+                                <option value="motivated">💪 Motivado</option>
+                            </select>
+                            <div class="filter-buttons">
+                                <button id="exploreAllBtn" class="btn btn-secondary active">Todas</button>
+                                <button id="exploreFollowingBtn" class="btn btn-secondary">Seguindo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="exploreFeed" class="feed"></div>
+                </div>
+                <div id="groupsPage" class="page hidden">
+                    <div class="page-header">
+                        <h2>Grupos</h2>
+                        <button id="createGroupBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Criar Grupo
+                        </button>
+                    </div>
+                    <div id="createGroupModal" class="modal hidden">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Criar Novo Grupo</h3>
+                                <button type="button" class="close-modal" onclick="closeModal('createGroupModal')">&times;</button>
+                            </div>
+                            <form id="createGroupForm">
+                                <div class="form-group">
+                                    <label for="groupName">Nome do Grupo</label>
+                                    <input type="text" id="groupName" placeholder="Ex: Amigos de Indie" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="groupDesc">Descrição</label>
+                                    <textarea id="groupDesc" placeholder="Descreva o grupo" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="groupPhoto">Foto do Grupo (opcional)</label>
+                                    <input type="file" id="groupPhoto" accept="image/*">
+                                </div>
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="groupPrivate">
+                                    <label for="groupPrivate">Grupo Privado (requer convite)</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Criar Grupo</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="groupsList" class="groups-grid"></div>
+                </div>
+                <div id="groupChatPage" class="page hidden">
+                    <div class="page-header">
+                        <button type="button" class="btn btn-secondary" onclick="backToGroups()">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <h2 id="groupChatTitle">Nome do Grupo</h2>
+                        <button type="button" id="groupMembersBtn" class="btn btn-secondary">
+                            <i class="fas fa-users"></i> <span id="memberCount">0</span>
+                        </button>
+                    </div>
+                    <div id="membersModal" class="modal hidden">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Membros do Grupo</h3>
+                                <button type="button" class="close-modal" onclick="closeModal('membersModal')">&times;</button>
+                            </div>
+                            <div id="membersList" class="members-list"></div>
+                        </div>
+                    </div>
+                    <div class="chat-container">
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-area">
+                            <form id="chatForm">
+                                <div class="chat-input-wrapper">
+                                    <textarea id="chatText" placeholder="Digite sua mensagem..." rows="2"></textarea>
+                                    <button type="button" id="chatImageBtn" class="btn btn-icon">
+                                        <i class="fas fa-image"></i>
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                <input type="file" id="chatImageInput" accept="image/jpeg,image/png,image/webp" style="display:none;">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div id="notificationsPage" class="page hidden">
+                    <div class="page-header">
+                        <h2>Notificações</h2>
+                    </div>
+                    <div id="notificationsList" class="notifications-list"></div>
+                </div>
+                <div id="profilePage" class="page hidden">
+                    <div id="myProfileSection">
+                        <div class="card profile-card">
+                            <div class="profile-header">
+                                <div id="profileAvatar" class="avatar avatar-large"></div>
+                                <div class="profile-info">
+                                    <h2 id="profileName">Nome do Utilizador</h2>
+                                    <p id="profileEmail">email@exemplo.com</p>
+                                    <p id="profileBio" class="profile-bio">Bio do utilizador</p>
+                                    <div class="profile-stats">
+                                        <div class="stat">
+                                            <span class="stat-number" id="entriesCount">0</span>
+                                            <span class="stat-label">Entradas</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number" id="followersCount">0</span>
+                                            <span class="stat-label">Seguidores</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number" id="followingCount">0</span>
+                                            <span class="stat-label">Seguindo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="editProfileBtn" class="btn btn-primary">
+                                <i class="fas fa-edit"></i> Editar Perfil
+                            </button>
+                        </div>
+                        <div id="editProfileModal" class="modal hidden">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3>Editar Perfil</h3>
+                                    <button type="button" class="close-modal" onclick="closeModal('editProfileModal')">&times;</button>
+                                </div>
+                                <form id="editProfileForm">
+                                    <div class="form-group">
+                                        <label for="editName">Nome</label>
+                                        <input type="text" id="editName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editBio">Bio (máx 150 caracteres)</label>
+                                        <textarea id="editBio" maxlength="150"></textarea>
+                                        <small><span id="bioCharCount">0</span>/150</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editPhoto">Foto de Perfil</label>
+                                        <input type="file" id="editPhoto" accept="image/*">
+                                        <small>Deixe vazio para manter a foto atual</small>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Guardar Alterações</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="publicProfileSection" class="hidden">
+                        <div class="card profile-card">
+                            <div class="profile-header">
+                                <div id="publicProfileAvatar" class="avatar avatar-large"></div>
+                                <div class="profile-info">
+                                    <h2 id="publicProfileName">Nome do Utilizador</h2>
+                                    <p id="publicProfileBio" class="profile-bio">Bio do utilizador</p>
+                                    <div class="profile-stats">
+                                        <div class="stat">
+                                            <span class="stat-number" id="publicEntriesCount">0</span>
+                                            <span class="stat-label">Entradas</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number" id="publicFollowersCount">0</span>
+                                            <span class="stat-label">Seguidores</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="followButton" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Seguir
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="backToMyProfile()">
+                                <i class="fas fa-arrow-left"></i> Voltar
+                            </button>
+                        </div>
+                        <h3>Entradas Públicas</h3>
+                        <div id="publicProfileEntries" class="feed"></div>
+                    </div>
+                </div>
+            </main>
+            <nav class="bottom-nav">
+                <button type="button" class="nav-item active" onclick="switchPage('journalPage')">
+                    <i class="fas fa-book"></i>
+                    <span>Diário</span>
+                </button>
+                <button type="button" class="nav-item" onclick="switchPage('explorePage')">
+                    <i class="fas fa-compass"></i>
+                    <span>Explorar</span>
+                </button>
+                <button type="button" class="nav-item" onclick="switchPage('groupsPage')">
+                    <i class="fas fa-users"></i>
+                    <span>Grupos</span>
+                </button>
+                <button type="button" class="nav-item" onclick="switchPage('notificationsPage')">
+                    <i class="fas fa-bell"></i>
+                    <span>Notificações</span>
+                    <span id="notificationBadge" class="badge hidden">0</span>
+                </button>
+                <button type="button" class="nav-item" onclick="switchPage('profilePage')">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+    <script type="module" src="mood-music-journal/firebase.js"></script>
+    <script type="module" src="mood-music-journal/auth.js"></script>
+    <script type="module" src="mood-music-journal/profile.js"></script>
+    <script type="module" src="mood-music-journal/app.js"></script>
+</body>
+</html>
